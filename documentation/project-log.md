@@ -124,3 +124,84 @@ Planned activities:
 6. Implement Authentication and Authorization.
 7. Develop React frontend.
 8. Test application functionality.
+
+---
+
+## Milestone 3: Backend Application Foundation
+
+**Date:** 15 December 2026
+**Status:** Initial Spring Boot setup and test verification completed.
+
+### 1. Backend Project Initialization
+- Created backend directory under application/backend.
+- Generated Spring Boot Maven project using Spring Initializr.
+- Project name: employee-management.
+- Group ID: com.pratap
+- Artifact ID: employee-management
+- Base package: com.pratap.ems
+- Java version: 21
+- Spring Boot version: 4.2.0.
+
+### 2. Dependencies Configured
+- Spring Boot WebMVC: REST API development.
+- Spring Data JPA: Database persistence.
+- PostgreSQL JDBC Driver: PostgreSQL connectivity.
+- Spring Boot Validation: Request validation.
+- Spring Boot Actuator: Health and monitoring endpoints.
+- H2 Database: Isolated in-memory database for automated tests.
+- Spring Boot test dependencies: Application testing.
+
+### 3. Build Environment Verification
+- Maven Wrapper version: 3.10.2.
+- Java runtime: 21.0.13.1.
+- Operating environment: Ubuntu 26.04.1 on WSL2.
+
+Verification command:
+./mvnw --version
+
+Result: Maven Wrapper and Java runtime verified successfully.
+
+### 4. Database Testing Configuration
+Created:
+src/test/resources/application.properties
+
+Configuration:
+- H2 in-memory database: ems_test.
+- JDBC driver: org.h2.Driver.
+- JPA schema strategy: create-drop.
+- SQL logging enabled for tests.
+
+H2 is configured only for automated testing. PostgreSQL remains the intended application database.
+
+### 5. Initial Build and Test
+Command:
+./mvnw clean test
+
+Initial result:
+- Build failed because Spring Boot could not determine a suitable database driver configuration.
+- Root cause: No test database connection URL was configured.
+- PostgreSQL JDBC dependency was verified in the Maven dependency tree.
+- H2 test dependency and test-specific database configuration were added.
+
+Final verification:
+- Tests run: 1
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build result: BUILD SUCCESS.
+
+### 6. Current Milestone Status
+Completed:
+- Spring Boot project generated and extracted.
+- Java application entry point verified.
+- Maven dependencies configured.
+- PostgreSQL JDBC dependency verified.
+- H2 test database configured.
+- Spring application context test passed.
+
+Pending:
+- PostgreSQL development database setup.
+- Employee and Department domain models.
+- Repository, service and controller layers.
+- REST API implementation.
+- API integration testing.
